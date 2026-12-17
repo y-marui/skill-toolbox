@@ -19,9 +19,7 @@ Each skill under `skills/<name>/` is usable on its own and ships every file it n
 - Claude Code: place `skills/<name>` at `~/.claude/skills/<name>` (a symlink is fine)
 - Codex: place `skills/<name>` at `~/.agents/skills/<name>`
 
-Environments that use [dotfiles](https://github.com/y-marui/dotfiles) get these skills automatically:
-they are declared in `ai/skills/external.json` and installed by
-`dots claude apply --skill-only` / `dots codex apply --skill-only`.
+Skills are meant to be opt-in: put one in place only for the work that needs it, and remove it afterwards.
 
 ## Development
 

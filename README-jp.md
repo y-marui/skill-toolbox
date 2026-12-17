@@ -19,8 +19,7 @@ skill は `skills/<name>/` として単体で使える。各 skill のディレ�
 - Claude Code: `skills/<name>` を `~/.claude/skills/<name>` へ置く（シンボリックリンクでよい）
 - Codex: `skills/<name>` を `~/.agents/skills/<name>` へ置く
 
-[dotfiles](https://github.com/y-marui/dotfiles) を使う環境では、`ai/skills/external.json` の宣言により
-`dots claude apply --skill-only` / `dots codex apply --skill-only` で自動的に導入される。
+skill は常時有効にせず、使う作業のときだけ置き、終わったら外す運用を想定している。
 
 ## Development
 
