@@ -1,0 +1,4 @@
+interface:
+  display_name: "ドキュメント断捨離"
+  short_description: "リポジトリの文書から不要な記述を減らし、AIが迷わず動ける状態にする"
+  default_prompt: "Use $declutter-repo-docs to declutter this repository's documentation."
