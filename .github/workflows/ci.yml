@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate skills and pre-commit
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    runs-on: ${{ vars.LINUX_RUNNER && !github.event.pull_request.head.repo.fork && vars.LINUX_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Validate skill packages
+        run: scripts/validate-skills.sh
+      - uses: pre-commit/action@v3.0.1
+        env:
+          SKIP: powershell-lint
+
+  gate:
+    name: CI
+    needs: [validate]
+    # Always run: a skipped required check counts as passing, so draft PRs must
+    # fail here instead (see dev-charter CI_POLICY "Draft PRs").
+    if: always()
+    runs-on: ${{ vars.LINUX_RUNNER && !github.event.pull_request.head.repo.fork && vars.LINUX_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Fail on draft PRs
+        if: github.event_name == 'pull_request' && github.event.pull_request.draft
+        run: |
+          echo "::error::draft PR: tests were not run. Mark the PR ready for review."
+          exit 1
+      - name: Verify required jobs succeeded
+        run: |
+          if [ "${{ needs.validate.result }}" != "success" ]; then
+            echo "::error::validate did not succeed (got: ${{ needs.validate.result }})"
+            exit 1
+          fi
