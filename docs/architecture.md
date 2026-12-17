@@ -18,5 +18,5 @@ description: "skill-toolbox の構成。skills/ 配下の各 skill、検証ス�
 
 ## Distribution
 
-skill は固定した ref（コミット SHA）で取得される。取得元の宣言は利用側（dotfiles の `ai/skills/external.json` など）が持ち、
-このリポジトリは取得方法を持たない。
+skill は常時有効にせず、使う作業のときだけ利用側が取得して置く。
+取得方法の宣言は利用側が持ち、このリポジトリは取得方法を持たない。
